@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Learning Platform</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- PARTICLES BG -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <img src="assets/logo.png" alt="Future Logo" class="logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#courses" class="nav-link">Courses</a></li>
+        <li><a href="#mode" class="nav-link">Learn Mode</a></li>
+        <li><a href="#instructors" class="nav-link">Instructors</a></li>
+        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="btn-outline" onclick="openModal('login')">Log In</button>
+        <button class="btn-glow" onclick="openModal('signup')">Get Started</button>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal">
+        <span class="badge-dot"></span> 10,000+ Students Enrolled
+      </div>
+      <h1 class="hero-title reveal">
+        <span class="line">Shape Your</span>
+        <span class="line gradient-text">Future</span>
+        <span class="line">Today</span>
+      </h1>
+      <p class="hero-desc reveal">
+        World-class courses, expert instructors & flexible learning — online or in-person. Your journey to excellence
+        starts here.
+      </p>
+      <div class="hero-cta reveal">
+        <button class="btn-glow big" onclick="scrollTo('#courses')">Explore Courses</button>
+        <button class="btn-ghost big" onclick="openDemoModal()">
+          <span class="play-icon">▶</span> Watch Demo
+        </button>
+      </div>
+
+      <!-- Modal for video -->
+      <div id="demo" class="modal" style="display:none;">
+        <div class="modal-content">
+          <video id="demoVideo" width="800" controls>
+            <source src="./assets/demo.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <button onclick="closeDemoVideo()">Close</button>
+        </div>
+      </div>
+
+      <script>
+        function openDemoModal() {
+          const modal = document.getElementById('demo');
+          const video = document.getElementById('demoVideo');
+          modal.style.display = 'block';
+          video.play(); // start playing automatically
+        }
+
+        function closeDemoVideo() {
+          const modal = document.getElementById('demo');
+          const video = document.getElementById('demoVideo');
+          video.pause(); // stop playback when closing
+          modal.style.display = 'none';
+        }
+      </script>
+
+      <div class="hero-stats reveal">
+        <div class="stat"><span class="stat-num" data-target="200">0</span><span>+</span>
+          <p>Courses</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="50">0</span><span>+</span>
+          <p>Instructors</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="98">0</span><span>%</span>
+          <p>Success Rate</p>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="10000">0</span><span>+</span>
+          <p>Students</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="hero-card-wrapper">
+        <div class="floating-card card-1">
+          <span>🏆</span> Certified Programs
+        </div>
+        <div class="hero-graphic">
+          <div class="orbit-ring ring-1"></div>
+          <div class="orbit-ring ring-2"></div>
+          <div class="orbit-ring ring-3"></div>
+          <img src="assets/logo.png" alt="Future" class="hero-logo-spin" />
+          <div class="orbit-dot dot-1">💡</div>
+          <div class="orbit-dot dot-2">📚</div>
+          <div class="orbit-dot dot-3">🚀</div>
+          <div class="orbit-dot dot-4">🎯</div>
+        </div>
+        <div class="floating-card card-2">
+          <span>⭐</span> 4.9 Rating
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MARQUEE ===== -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Python</span><span class="sep">✦</span>
+      <span>Web Design</span><span class="sep">✦</span>
+      <span>Data Science</span><span class="sep">✦</span>
+      <span>AI & ML</span><span class="sep">✦</span>
+      <span>Digital Marketing</span><span class="sep">✦</span>
+      <span>Graphic Design</span><span class="sep">✦</span>
+      <span>Cybersecurity</span><span class="sep">✦</span>
+      <span>Cloud Computing</span><span class="sep">✦</span>
+      <span>Mobile Dev</span><span class="sep">✦</span>
+      <span>UI/UX</span><span class="sep">✦</span>
+      <!-- Duplicate for loop -->
+      <span>Python</span><span class="sep">✦</span>
+      <span>Web Design</span><span class="sep">✦</span>
+      <span>Data Science</span><span class="sep">✦</span>
+      <span>AI & ML</span><span class="sep">✦</span>
+      <span>Digital Marketing</span><span class="sep">✦</span>
+      <span>Graphic Design</span><span class="sep">✦</span>
+      <span>Cybersecurity</span><span class="sep">✦</span>
+      <span>Cloud Computing</span><span class="sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ===== COURSES ===== -->
+  <section class="section" id="courses">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">What We Offer</span>
+        <h2 class="section-title">Popular <span class="gradient-text">Courses</span></h2>
+        <p class="section-sub">Handcrafted learning paths for every skill level</p>
+      </div>
+
+      <div class="filter-tabs reveal">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="tech">Technology</button>
+        <button class="tab" data-filter="design">Design</button>
+        <button class="tab" data-filter="business">Business</button>
+        <button class="tab" data-filter="data">Data Science</button>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LEARN MODE ===== -->
+  <section class="section mode-section" id="mode">
+    <div class="mode-bg-glow"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Flexible Learning</span>
+        <h2 class="section-title">Learn <span class="gradient-text">Your Way</span></h2>
+        <p class="section-sub">Online or offline — we've got you covered</p>
+      </div>
+      <div class="mode-cards reveal">
+        <div class="mode-card online-card">
+          <div class="mode-icon">🌐</div>
+          <h3>Online Learning</h3>
+          <p>Learn from anywhere in the world with live sessions, recorded videos, and interactive assignments.</p>
+          <ul class="mode-features">
+            <li><span>✓</span> Live classes & recordings</li>
+            <li><span>✓</span> 24/7 access to content</li>
+            <li><span>✓</span> Global community</li>
+            <li><span>✓</span> Digital certificates</li>
+          </ul>
+          <button class="btn-glow" onclick="openModal('enroll')">Enroll Online</button>
+        </div>
+        <div class="mode-vs">
+          <div class="vs-circle">VS</div>
+          <div class="vs-line"></div>
+        </div>
+        <div class="mode-card offline-card">
+          <div class="mode-icon">🏫</div>
+          <h3>Offline Learning</h3>
+          <p>Experience hands-on learning in our state-of-the-art classrooms with personal mentoring.</p>
+          <ul class="mode-features">
+            <li><span>✓</span> Face-to-face sessions</li>
+            <li><span>✓</span> Lab & workshop access</li>
+            <li><span>✓</span> Personal mentoring</li>
+            <li><span>✓</span> Physical certificate</li>
+          </ul>
+          <button class="btn-outline" onclick="openModal('enroll')">Book a Seat</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INSTRUCTORS ===== -->
+  <section class="section" id="instructors">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Expert Team</span>
+        <h2 class="section-title">Meet Our <span class="gradient-text">Instructors</span></h2>
+        <p class="section-sub">Learn from industry leaders with real-world experience</p>
+      </div>
+      <div class="instructors-grid reveal" id="instructorsGrid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="section testimonial-section" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Student Stories</span>
+        <h2 class="section-title">What Students <span class="gradient-text">Say</span></h2>
+      </div>
+      <div class="testimonial-slider reveal">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <!-- Injected by JS -->
+        </div>
+        <div class="slider-controls">
+          <button class="slider-btn" id="prevBtn">&#8592;</button>
+          <div class="slider-dots" id="sliderDots"></div>
+          <button class="slider-btn" id="nextBtn">&#8594;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="contact-wrapper reveal">
+        <div class="contact-info">
+          <span class="section-tag">Get In Touch</span>
+          <h2 class="section-title">Start Your <span class="gradient-text">Journey</span></h2>
+          <p>Have questions? Our team is ready to help you pick the perfect course for your goals.</p>
+          <div class="contact-details">
+            <div class="contact-item"><span>📍</span> 123 Future Lane, Learning City</div>
+            <div class="contact-item"><span>📞</span> +91 98765 43210</div>
+            <div class="contact-item"><span>✉️</span> hello@futurelearning.in</div>
+            <div class="contact-item"><span>🕐</span> Mon–Sat: 9AM – 7PM</div>
+          </div>
+          <div class="social-row">
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">𝕏</a>
+            <a href="#" class="social-btn">f</a>
+            <a href="#" class="social-btn">▶</a>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <input type="text" placeholder="Your Name" required />
+            <input type="email" placeholder="Email Address" required />
+          </div>
+          <input type="text" placeholder="Subject" />
+          <select>
+            <option value="">Select Course Interest</option>
+            <option>Web Development</option>
+            <option>Data Science</option>
+            <option>AI & Machine Learning</option>
+            <option>Digital Marketing</option>
+            <option>Graphic Design</option>
+          </select>
+          <textarea rows="4" placeholder="Your message..."></textarea>
+          <button type="submit" class="btn-glow big full">Send Message 🚀</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="Future" class="footer-logo" />
+          <p>Empowering learners worldwide to build a brighter future through quality education.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4>Courses</h4>
+            <a href="#">Web Development</a>
+            <a href="#">Data Science</a>
+            <a href="#">AI & ML</a>
+            <a href="#">Design</a>
+          </div>
+          <div class="footer-col">
+            <h4>Company</h4>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Blog</a>
+            <a href="#">Press</a>
+          </div>
+          <div class="footer-col">
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Future Learning Platform. All rights reserved.</p>
+        <p>Designed with ❤️ for the learners of tomorrow</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL ===== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal" id="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ===== SCROLL TO TOP ===== -->
+  <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>

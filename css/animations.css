@@ -1,0 +1,201 @@
+/* =============================================
+   FUTURE LEARNING — ANIMATIONS
+   ============================================= */
+
+/* ---- REVEAL ON SCROLL ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s cubic-bezier(0.25, 0.8, 0.25, 1),
+              transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+
+/* ---- HERO TITLE LINES ---- */
+.hero-title .line {
+  opacity: 0;
+  transform: translateY(60px);
+  display: block;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.hero-title.visible .line:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+.hero-title.visible .line:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.25s; }
+.hero-title.visible .line:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+
+/* ---- CARD STAGGER ---- */
+.course-card, .instructor-card {
+  opacity: 0;
+  transform: translateY(30px) scale(0.97);
+  transition: opacity 0.5s ease, transform 0.5s ease,
+              box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.course-card.visible, .instructor-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* ---- SHIMMER LOADER ---- */
+@keyframes shimmer {
+  0% { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,0.04) 25%,
+    rgba(255,255,255,0.08) 50%,
+    rgba(255,255,255,0.04) 75%
+  );
+  background-size: 600px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ---- GLOW PULSE BORDER ---- */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,215,0,0.3); }
+  50%       { box-shadow: 0 0 50px rgba(255,215,0,0.7); }
+}
+.glow-pulse { animation: glow-pulse 2.5s ease-in-out infinite; }
+
+/* ---- TYPEWRITER CURSOR ---- */
+@keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:0; } }
+.blink { animation: blink 1s step-end infinite; }
+
+/* ---- RIPPLE EFFECT ---- */
+.ripple-btn { position: relative; overflow: hidden; }
+.ripple-btn::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  transform: scale(0);
+  animation: ripple-out 0.6s linear;
+  pointer-events: none;
+}
+@keyframes ripple-out {
+  to { transform: scale(4); opacity: 0; }
+}
+
+/* ---- CARD FLIP ---- */
+.flip-card { perspective: 1000px; }
+.flip-card-inner {
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform-style: preserve-3d;
+}
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  backface-visibility: hidden;
+  position: absolute; inset: 0;
+}
+.flip-back { transform: rotateY(180deg); }
+
+/* ---- PROGRESS BAR ---- */
+.progress-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 100px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--yellow), var(--orange));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.progress-fill.animate { transform: scaleX(1); }
+
+/* ---- GRADIENT BORDER ANIMATION ---- */
+@keyframes border-rotate {
+  from { --angle: 0deg; }
+  to { --angle: 360deg; }
+}
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.animated-border {
+  border: 2px solid transparent;
+  background: linear-gradient(var(--dark3), var(--dark3)) padding-box,
+              conic-gradient(from var(--angle), var(--yellow), var(--cyan), var(--magenta), var(--yellow)) border-box;
+  animation: border-rotate 4s linear infinite;
+}
+
+/* ---- COUNTER ANIMATION ---- */
+.counter-animate {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.counter-animate.tick { animation: counter-tick 0.15s ease; }
+@keyframes counter-tick {
+  0% { transform: translateY(-8px); opacity:0; }
+  100% { transform: translateY(0); opacity:1; }
+}
+
+/* ---- SECTION TRANSITIONS ---- */
+.section { transition: background 0.5s ease; }
+
+/* ---- LOADER SCREEN ---- */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--dark);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-logo {
+  width: 100px;
+  animation: float 1.5s ease-in-out infinite;
+}
+.loader-bar {
+  width: 200px;
+  height: 3px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.loader-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--yellow), var(--orange));
+  border-radius: 100px;
+  animation: loader-fill 1.8s ease forwards;
+}
+@keyframes loader-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* ---- NOTIFICATION TOAST ---- */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  right: 30px;
+  background: var(--dark3);
+  border: 1px solid rgba(168, 197, 0, 0.4);
+  border-radius: 14px;
+  padding: 16px 24px;
+  z-index: 3000;
+  font-weight: 700;
+  transform: translateX(120%);
+  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: var(--shadow);
+  max-width: 300px;
+}
+.toast.show { transform: translateX(0); }
+.toast-icon { font-size: 1.4rem; margin-bottom: 4px; }
+.toast-msg { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
